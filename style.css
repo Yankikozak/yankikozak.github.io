@@ -460,21 +460,62 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.25; color: var(--ink); }
 .muted-link { color: var(--muted); font-weight: 500; }
 .muted-link:hover { color: var(--ink); }
 
-/* ========== Showcase gallery ========== */
-#uygulama { border-top: 1px solid var(--line); }
+/* ========== Project details / gallery ========== */
+.project-details {
+  margin-top: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.project-details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: var(--accent);
+  background: #f4f9f7;
+  list-style: none;
+  user-select: none;
+}
+.project-details summary::-webkit-details-marker { display: none; }
+.project-details summary:hover { background: #e9f4f0; }
+.project-details summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.details-plus {
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--accent);
+  transition: transform 0.2s;
+}
+.project-details[open] .details-plus { transform: rotate(45deg); }
+
+.details-body { padding: 28px 24px 24px; }
+.detail-group { margin-bottom: 32px; }
+.detail-group:last-child { margin-bottom: 0; }
+.detail-group h3 { font-size: 1.12rem; margin-bottom: 10px; }
+.detail-lead { color: var(--muted); font-size: 0.94rem; margin-bottom: 20px; max-width: 780px; }
+
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
-  margin-bottom: 28px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-bottom: 20px;
 }
 .shot-card {
   margin: 0;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: 10px;
   overflow: hidden;
-  box-shadow: var(--shadow);
 }
 .shot-card img {
   width: 100%;
@@ -483,8 +524,8 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.25; color: var(--ink); }
   border-bottom: 1px solid var(--line);
 }
 .shot-card figcaption {
-  padding: 12px 18px;
-  font-size: 0.88rem;
+  padding: 10px 14px;
+  font-size: 0.85rem;
   font-weight: 600;
   color: var(--muted);
 }
@@ -492,12 +533,6 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.25; color: var(--ink); }
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 14px;
-}
-.showcase-note {
-  font-size: 0.9rem;
-  color: var(--muted);
-  margin: 0;
 }
 
 /* ========== Skills ========== */

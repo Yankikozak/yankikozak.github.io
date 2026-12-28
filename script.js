@@ -43,3 +43,14 @@ const observer = new IntersectionObserver(
 );
 
 revealTargets.forEach((el) => observer.observe(el));
+
+// Open project details panel when jumping to screenshots
+document.querySelectorAll('[data-open-details]').forEach((link) => {
+  link.addEventListener('click', (e) => {
+    const target = document.getElementById(link.getAttribute('data-open-details'));
+    if (!target) return;
+    e.preventDefault();
+    target.open = true;
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});

@@ -515,7 +515,10 @@ function startStage(num){num=clamp(Number(num)||1,1,25);if(num>save.unlocked){to
  speaker.textContent=npcData[stage.world].name;
  $('stageGuide').replaceChildren(speaker,document.createTextNode(stageTips[num-1]));
  updateHUD();sound(420,.13);cvs.focus();
- toast('\u26a0\ufe0f Yeni tehlike: '+courses[num-1][0]+' \u00b7 Zorluk '+difficulty(num),3.4);}
+ toast('\u26a0\ufe0f Yeni tehlike: '+courses[num-1][0]+' \u00b7 Zorluk '+difficulty(num),3.4);
+ if(coarseInput.matches&&!document.fullscreenElement&&document.documentElement.requestFullscreen){
+  try{Promise.resolve(document.documentElement.requestFullscreen()).catch(()=>{});}catch(_){}
+ }}
 function hideOverlay(){overlay.classList.add('hidden');panel.classList.remove('gameover-card');}
 function setPanel(html,narrow=false){panel.className='panel'+(narrow?' narrow':'');panel.innerHTML=html;overlay.classList.remove('hidden');}
 function installPanelStyles(){
@@ -1181,7 +1184,7 @@ window.addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k==='a'||k===
 window.addEventListener('blur',()=>{keys.left=false;keys.right=false;jumpBuffer=0;dashQueued=false;interactQueued=false;});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){keys.left=false;keys.right=false;jumpBuffer=0;dashQueued=false;interactQueued=false;if(mode==='playing')pauseGame();}});
 window.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.frame,.touch,.pause-btn'))e.preventDefault();});
-for(const btn of document.querySelectorAll('[data-touch]')){const type=btn.dataset.touch;const down=e=>{e.preventDefault();if(type==='pause'){pauseGame();return;}if(type==='left'||type==='right')keys[type]=true;if(type==='jump')jumpBuffer=.12;if(type==='dash')dashQueued=true;if(type==='interact')interactQueued=true;btn.setPointerCapture?.(e.pointerId);};const up=e=>{e.preventDefault();if(type==='left'||type==='right')keys[type]=false;if(type==='jump'&&player&&mode==='playing'&&player.vy< -220)player.vy*=.62;};btn.addEventListener('pointerdown',down);btn.addEventListener('pointerup',up);btn.addEventListener('pointercancel',up);}
+for(const btn of document.querySelectorAll('[data-touch]')){const type=btn.dataset.touch;const down=e=>{e.preventDefault();if(type==='pause'){pauseGame();return;}if(type==='left'||type==='right')keys[type]=true;if(type==='jump')jumpBuffer=.12;if(type==='dash')dashQueued=true;if(type==='interact')interactQueued=true;btn.setPointerCapture?.(e.pointerId);};const up=e=>{e.preventDefault();if(type==='left'||type==='right')keys[type]=false;if(type==='jump'&&player&&mode==='playing'&&player.vy< -220)player.vy*=.62;};btn.addEventListener('pointerdown',down);btn.addEventListener('pointerup',up);btn.addEventListener('pointercancel',up);btn.addEventListener('lostpointercapture',up);}
 window.addEventListener('beforeunload',()=>{if(save.updatedAt)persist(true);});
  const unlockAudio=()=>{ensureAudio();window.removeEventListener('pointerdown',unlockAudio);window.removeEventListener('keydown',unlockAudio);};
  window.addEventListener('pointerdown',unlockAudio,{passive:true});window.addEventListener('keydown',unlockAudio);
